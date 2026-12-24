@@ -1,0 +1,227 @@
+/* OneiBox-inspired dark teal & gold theme for PboxTV */
+
+:root {
+  --onei-bg: #071416;
+  --onei-bg-soft: #0a1d1f;
+  --onei-panel: #0c2527;
+  --onei-border: rgba(255, 255, 255, 0.08);
+  --onei-gold: #ffcf5b;
+  --onei-gold-soft: #e8bd72;
+  --onei-text: #f4f6f5;
+  --onei-muted: #94a3a3;
+}
+
+html,
+body {
+  background: var(--onei-bg);
+  color: var(--onei-text);
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 12% -10%, rgba(21, 66, 62, 0.45), transparent 36%),
+    radial-gradient(circle at 88% 0%, rgba(64, 47, 21, 0.22), transparent 30%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(255, 207, 91, 0.28);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+  background-color: var(--onei-bg);
+}
+::-webkit-scrollbar-track {
+  background-color: var(--onei-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 207, 91, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 207, 91, 0.6);
+}
+
+.onei-home {
+  background: transparent;
+}
+
+.onei-header {
+  background: linear-gradient(110deg, #052d29 0%, #061c20 52%, #091616 100%);
+  border-bottom: 1px solid rgba(238, 184, 94, 0.28);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+}
+
+.onei-header-inner {
+  background: transparent;
+}
+
+.onei-logo-text {
+  font-family: Outfit, system-ui, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.onei-nav-link {
+  position: relative;
+  border-bottom: 2px solid transparent;
+}
+.onei-nav-link.is-active {
+  border-bottom-color: var(--onei-gold);
+}
+.onei-nav-link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--onei-gold);
+  transform: translateX(-50%);
+  box-shadow: 0 0 12px rgba(255, 207, 91, 0.8);
+}
+
+.onei-dropdown {
+  background: rgba(9, 29, 31, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(18px);
+}
+
+.onei-mobile-menu {
+  background: rgba(7, 20, 22, 0.98);
+}
+
+.onei-hero {
+  position: relative;
+  min-height: 540px;
+  overflow: hidden;
+  background: #061214;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+@media (min-width: 1024px) {
+  .onei-hero {
+    min-height: 610px;
+  }
+}
+
+.onei-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  background-position: center top;
+  background-size: cover;
+  transform: scale(1.015);
+  filter: saturate(0.92);
+}
+
+.onei-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(3, 13, 15, 0.94) 0%, rgba(3, 13, 15, 0.7) 36%, rgba(3, 13, 15, 0.16) 68%, rgba(3, 13, 15, 0.45) 100%),
+    linear-gradient(0deg, #071416 0%, rgba(7, 20, 22, 0.65) 22%, rgba(7, 20, 22, 0.05) 58%, rgba(7, 20, 22, 0.35) 100%);
+}
+
+.onei-serif {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.onei-hero-title {
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.onei-hero-thumb {
+  background-position: center;
+  background-size: cover;
+  cursor: pointer;
+}
+
+.onei-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(7, 20, 22, 0.55);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.1rem;
+  backdrop-filter: blur(8px);
+  transition: all 0.18s ease;
+}
+.onei-icon-btn:hover {
+  border-color: rgba(255, 207, 91, 0.55);
+  color: var(--onei-gold);
+}
+
+.onei-hero-loading,
+.onei-hero-empty {
+  display: flex;
+  align-items: center;
+}
+.onei-hero-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, #0a1d1f 20%, #113033 40%, #0a1d1f 60%);
+  background-size: 200% 100%;
+  animation: onei-shimmer 1.6s linear infinite;
+}
+
+.onei-shelf {
+  position: relative;
+}
+
+.onei-card-poster {
+  aspect-ratio: 2 / 3;
+  background: #0c2224;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.onei-card:hover .onei-card-poster {
+  border-color: rgba(255, 207, 91, 0.55);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.onei-shelf-arrow {
+  position: absolute;
+  top: 38%;
+  z-index: 20;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(5, 18, 20, 0.86);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.3rem;
+  transform: translateY(-50%);
+  backdrop-filter: blur(8px);
+  transition: all 0.18s ease;
+}
+.onei-shelf-arrow:hover {
+  border-color: rgba(255, 207, 91, 0.6);
+  color: var(--onei-gold);
+}
+
+.onei-skeleton {
+  background: linear-gradient(100deg, #0c2224 20%, #123538 40%, #0c2224 60%);
+  background-size: 200% 100%;
+  animation: onei-shimmer 1.5s linear infinite;
+}
+
+@keyframes onei-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
