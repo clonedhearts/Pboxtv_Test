@@ -5,6 +5,7 @@ import { HelmetProvider } from "react-helmet-async";
 
 import App from "./App.jsx";
 import "./index.css";
+import "./onei-theme.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
